@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GaugeDiagram from '../../components/GaugeDiagram.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import EntryList from '../../components/EntryList.astro';
+import { GAUGES } from '../../data/site';
+import { filterByGauge, getAllProjects, getAllWritings } from '../../lib/content';
+
+const [allWritings, allProjects] = await Promise.all([getAllWritings(), getAllProjects()]);
+const projects = allProjects.filter((p) => p.entry.data.gauges.includes('implications'));
+const writings = filterByGauge(allWritings, 'implications');
+const gauge = GAUGES.implications;
+---
+
+<BaseLayout
+  title="Implicaciones"
+  description={gauge.lead}
+  activeGauge="implications"
+  activeNav="implications"
+>
+  <section class="hero-grid">
+    <div>
+      <div class="eyebrow">{gauge.symbol} · MARCO: {gauge.name}</div>
+      <h1 class="hero-title">
+        Gauge Implications
+        <span class="hero-subtitle">Aprender haciendo: software, hardware y experimentos.</span>
+      </h1>
+      <p class="hero-lead">{gauge.lead}</p>
+      <div class="hero-links">
+        <a href="/implicaciones/time-calculator/" class="link-accent">Abrir calculadora relativista →</a>
+        <a href="/" class="link-muted">Volver a vista íntegra (φ₀)</a>
+      </div>
+    </div>
+
+    <div class="hero-diagram-col">
+      <GaugeDiagram activeGauge="implications" />
+    </div>
+  </section>
+
+  <div class="context-strip">
+    <p>{gauge.note}</p>
+    <span class="font-index">{projects.length} proyectos · {writings.length} crónicas</span>
+  </div>
+
+  <ProjectGrid
+    eyebrow="φ₁ · SISTEMAS Y PROTOTIPOS"
+    title="Proyectos con documentación técnica"
+    projects={projects}
+  />
+
+  {
+    writings.length > 0 && (
+      <EntryList
+        eyebrow="φ₁ · BITÁCORA"
+        title="Historias detrás de los proyectos"
+        entries={writings}
+      />
+    )
+  }
+</BaseLayout>

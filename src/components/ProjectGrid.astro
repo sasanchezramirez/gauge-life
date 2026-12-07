@@ -1,0 +1,62 @@
+---
+import type { ResolvedProject } from '../lib/content';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  projects: ResolvedProject[];
+}
+
+const {
+  eyebrow = 'φ₁ · GAUGE IMPLICATIONS',
+  title = 'Proyectos construidos',
+  subtitle = 'Cada ficha se genera automáticamente desde la documentación del proyecto.',
+  projects,
+} = Astro.props;
+---
+
+<section class="projects-section">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">{eyebrow}</span>
+      <h2 class="section-title">{title}</h2>
+    </div>
+    {subtitle && <p class="muted" style="font-size: 0.8rem; max-width: 38ch; margin: 0;">{subtitle}</p>}
+  </div>
+
+  <div class="projects-grid">
+    {
+      projects.map(({ slug, entry, docs }) => (
+        <article class="project-card">
+          <div>
+            <div class="project-meta-row">
+              <span>
+                {entry.data.year} · {entry.data.area}
+              </span>
+              <span>{entry.data.status}</span>
+            </div>
+            <h3 class="project-title">
+              <a href={`/implicaciones/${slug}/`}>{entry.data.title}</a>
+            </h3>
+            <p class="project-summary">{entry.data.summary}</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <div class="stack-list">
+              {entry.data.stack.map((tech) => (
+                <span class="stack-tag">{tech}</span>
+              ))}
+            </div>
+            <div class="project-foot">
+              <a href={`/implicaciones/${slug}/`}>
+                Documentación ({docs.length + 1} {docs.length === 0 ? 'página' : 'páginas'}) →
+              </a>
+              {entry.data.hasInteractiveDemo && <span class="muted">Demo viva</span>}
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

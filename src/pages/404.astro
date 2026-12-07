@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 · Fuera de marco" activeGauge="all">
+  <section style="max-width: 38rem; padding-block: 3rem;">
+    <div class="eyebrow">404 · COORDENADA INEXISTENTE</div>
+    <h1
+      class="font-editorial"
+      style="margin: 0.75rem 0 1rem; font-size: clamp(1.9rem, 4vw, 2.5rem); font-weight: 600;"
+    >
+      Esta perspectiva no existe aquí.
+    </h1>
+    <p class="muted" style="margin: 0 0 1.5rem;">
+      Es posible que la ruta haya cambiado al reorganizar Gauge Life. Puedes volver al índice
+      general o elegir directamente uno de los marcos superiores.
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 1.25rem; font-family: var(--font-mono); font-size: 0.8rem;">
+      <a href="/" class="link-accent">← Volver a φ₀ Invariante</a>
+      <a href="/implicaciones/" class="link-muted">Ir a Implicaciones</a>
+      <a href="/expresiones/" class="link-muted">Ir a Expresiones</a>
+    </div>
+  </section>
+</BaseLayout>

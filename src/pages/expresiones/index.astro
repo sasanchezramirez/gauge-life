@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GaugeDiagram from '../../components/GaugeDiagram.astro';
+import EntryList from '../../components/EntryList.astro';
+import { GAUGES } from '../../data/site';
+import { filterByGauge, getAllWritings } from '../../lib/content';
+
+const writings = filterByGauge(await getAllWritings(), 'expressions');
+const gauge = GAUGES.expressions;
+---
+
+<BaseLayout
+  title="Expresiones"
+  description={gauge.lead}
+  activeGauge="expressions"
+  activeNav="expressions"
+>
+  <section class="hero-grid">
+    <div>
+      <div class="eyebrow">{gauge.symbol} · MARCO: {gauge.name}</div>
+      <h1 class="hero-title">
+        Gauge Expressions
+        <span class="hero-subtitle">Literatura, música y pintura sin pretensiones.</span>
+      </h1>
+      <p class="hero-lead">{gauge.lead}</p>
+      <div class="hero-links">
+        <a href="/manifiesto/" class="link-accent">Leer manifiesto →</a>
+        <a href="/" class="link-muted">Volver a vista íntegra (φ₀)</a>
+      </div>
+    </div>
+
+    <div class="hero-diagram-col">
+      <GaugeDiagram activeGauge="expressions" />
+    </div>
+  </section>
+
+  <div class="context-strip">
+    <p>{gauge.note}</p>
+    <span class="font-index">{writings.length} registros en {gauge.symbol}</span>
+  </div>
+
+  <EntryList eyebrow="φ₂ · GAUGE EXPRESSIONS" title="Poemas, música y pintura" entries={writings} />
+</BaseLayout>

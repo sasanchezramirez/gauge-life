@@ -1,0 +1,35 @@
+:root {
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  --max-width: 64rem;
+  --measure: 64ch;
+
+  /* Default palette: Papel cálido */
+  --gl-bg: #F6F3EC;
+  --gl-bg-header: rgba(246, 243, 236, 0.94);
+  --gl-surface: #EFECE3;
+  --gl-ink: #1B1A18;
+  --gl-ink-soft: #33312D;
+  --gl-muted: #625D55;
+  --gl-border: #D7D1C4;
+  --gl-hairline: #E6E1D5;
+  --gl-accent: #8C4F2B;
+  --gl-accent-soft: rgba(140, 79, 43, 0.08);
+  --gl-grain-opacity: 0.026;
+}
+
+:root[data-palette="graphite"] {
+  --gl-bg: #161513;
+  --gl-bg-header: rgba(22, 21, 19, 0.94);
+  --gl-surface: #1F1D1A;
+  --gl-ink: #EAE4D9;
+  --gl-ink-soft: #D3CCC0;
+  --gl-muted: #9A9285;
+  --gl-border: #33302B;
+  --gl-hairline: #25231F;
+  --gl-accent: #C99E67;
+  --gl-accent-soft: rgba(201, 158, 103, 0.11);
+  --gl-grain-opacity: 0.032;
+}

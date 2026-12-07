@@ -1,0 +1,148 @@
+---
+import { GAUGE_LIST, GAUGES, type FilterGaugeId } from '../data/site';
+
+interface Props {
+  activeGauge?: FilterGaugeId;
+}
+
+const { activeGauge = 'all' } = Astro.props;
+const activeMeta = GAUGES[activeGauge];
+const cx = 140;
+const cy = 110;
+const r = 68;
+const activeRad = (activeMeta.angle * Math.PI) / 180;
+const px = cx + r * Math.cos(activeRad - Math.PI / 2);
+const py = cy + r * Math.sin(activeRad - Math.PI / 2);
+---
+
+<div class="gauge-diagram-wrap">
+  <svg
+    viewBox="0 0 280 220"
+    class="gauge-svg"
+    role="img"
+    aria-label="Diagrama de marcos de referencia Gauge"
+  >
+    <circle
+      cx={cx}
+      cy={cy}
+      r={r}
+      fill="none"
+      stroke="var(--gl-border)"
+      stroke-width="1"
+      stroke-dasharray="3 3"
+    />
+    <circle cx={cx} cy={cy} r="24" fill="none" stroke="var(--gl-border)" stroke-width="1" />
+    <line x1="40" y1={cy} x2="240" y2={cy} stroke="var(--gl-hairline)" stroke-width="1" />
+    <line x1={cx} y1="22" x2={cx} y2="198" stroke="var(--gl-hairline)" stroke-width="1" />
+
+    <line
+      x1={px.toFixed(1)}
+      y1={py.toFixed(1)}
+      x2={px.toFixed(1)}
+      y2={cy}
+      stroke="var(--gl-muted)"
+      stroke-width="0.9"
+      stroke-dasharray="2 2"
+      opacity="0.65"
+    />
+    <line
+      x1={px.toFixed(1)}
+      y1={py.toFixed(1)}
+      x2={cx}
+      y2={py.toFixed(1)}
+      stroke="var(--gl-muted)"
+      stroke-width="0.9"
+      stroke-dasharray="2 2"
+      opacity="0.65"
+    />
+
+    <line
+      x1={cx}
+      y1={cy}
+      x2={px.toFixed(1)}
+      y2={py.toFixed(1)}
+      stroke="var(--gl-accent)"
+      stroke-width="1.7"
+    />
+    <circle cx={cx} cy={cy} r="3.5" fill="var(--gl-ink)" />
+
+    <text
+      x={cx}
+      y={cy + 39}
+      text-anchor="middle"
+      font-family="Georgia, serif"
+      font-style="italic"
+      font-size="12"
+      fill="var(--gl-muted)"
+    >
+      ser
+    </text>
+
+    {
+      GAUGE_LIST.map((g) => {
+        const a = (g.angle * Math.PI) / 180;
+        const nx = cx + r * Math.cos(a - Math.PI / 2);
+        const ny = cy + r * Math.sin(a - Math.PI / 2);
+        const lx = cx + (r + 19) * Math.cos(a - Math.PI / 2);
+        const ly = cy + (r + 19) * Math.sin(a - Math.PI / 2);
+        const isActive = g.id === activeGauge;
+        return (
+          <a href={g.href} aria-label={`Cambiar marco a ${g.name}`}>
+            <circle
+              cx={nx.toFixed(1)}
+              cy={ny.toFixed(1)}
+              r={isActive ? '5.5' : '3.8'}
+              fill={isActive ? 'var(--gl-accent)' : 'var(--gl-bg)'}
+              stroke={isActive ? 'var(--gl-accent)' : 'var(--gl-ink)'}
+              stroke-width="1.5"
+            />
+            <text
+              x={lx.toFixed(1)}
+              y={(ly + 4).toFixed(1)}
+              text-anchor="middle"
+              font-family="ui-monospace, monospace"
+              font-size="12"
+              fill={isActive ? 'var(--gl-accent)' : 'var(--gl-muted)'}
+              font-weight={isActive ? '700' : '400'}
+            >
+              {g.symbol}
+            </text>
+          </a>
+        );
+      })
+    }
+  </svg>
+  <p class="gauge-caption font-index">
+    Selecciona φ₀–φ₃ para rotar el marco de observación
+  </p>
+</div>
+
+<style>
+  .gauge-diagram-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .gauge-svg {
+    width: 100%;
+    max-width: 270px;
+    height: auto;
+    user-select: none;
+  }
+
+  .gauge-svg a {
+    cursor: pointer;
+  }
+
+  .gauge-svg a:hover circle {
+    stroke: var(--gl-accent);
+  }
+
+  .gauge-caption {
+    margin: 0.35rem 0 0;
+    font-size: 0.75rem;
+    color: var(--gl-muted);
+    text-align: center;
+  }
+</style>

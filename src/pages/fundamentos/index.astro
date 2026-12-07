@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GaugeDiagram from '../../components/GaugeDiagram.astro';
+import EntryList from '../../components/EntryList.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import { GAUGES } from '../../data/site';
+import { filterByGauge, getAllProjects, getAllWritings } from '../../lib/content';
+
+const [allWritings, allProjects] = await Promise.all([getAllWritings(), getAllProjects()]);
+const writings = filterByGauge(allWritings, 'fundamentals');
+const projects = allProjects.filter((p) => p.entry.data.gauges.includes('fundamentals'));
+const gauge = GAUGES.fundamentals;
+---
+
+<BaseLayout title="Fundamentos" description={gauge.lead} activeGauge="fundamentals">
+  <section class="hero-grid">
+    <div>
+      <div class="eyebrow">{gauge.symbol} · MARCO: {gauge.name}</div>
+      <h1 class="hero-title">
+        Fundamentos
+        <span class="hero-subtitle">Física, filosofía y los puentes entre ambas.</span>
+      </h1>
+      <p class="hero-lead">{gauge.lead}</p>
+      <div class="hero-links">
+        <a href="/implicaciones/25-vision/fundamentos-fisicos/" class="link-accent">
+          Leer óptica atmosférica (Beer-Lambert) →
+        </a>
+        <a href="/" class="link-muted">Volver a vista íntegra (φ₀)</a>
+      </div>
+    </div>
+
+    <div class="hero-diagram-col">
+      <GaugeDiagram activeGauge="fundamentals" />
+    </div>
+  </section>
+
+  <div class="context-strip">
+    <p>{gauge.note}</p>
+    <span class="font-index">{writings.length} escritos · {projects.length} proyectos</span>
+  </div>
+
+  <EntryList
+    eyebrow="φ₃ · PENSAMIENTO Y CIENCIA"
+    title="Textos y reflexiones de fundamento"
+    entries={writings}
+  />
+
+  {
+    projects.length > 0 && (
+      <ProjectGrid
+        eyebrow="φ₃ · APLICACIONES FÍSICAS"
+        title="Proyectos con base física y matemática"
+        subtitle="Herramientas donde las ecuaciones salen del papel hacia el código."
+        projects={projects}
+      />
+    )
+  }
+</BaseLayout>

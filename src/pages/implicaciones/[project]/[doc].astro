@@ -1,0 +1,33 @@
+---
+import { render } from 'astro:content';
+import ProjectLayout from '../../../layouts/ProjectLayout.astro';
+import { getAllProjects, getRelatedForProject } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const projects = await getAllProjects();
+  const paths = [];
+  for (const project of projects) {
+    for (const doc of project.docs) {
+      paths.push({
+        params: { project: project.slug, doc: doc.slug },
+        props: { project, doc },
+      });
+    }
+  }
+  return paths;
+}
+
+const { project, doc } = Astro.props;
+const { Content, headings } = await render(doc.entry);
+const related = await getRelatedForProject(project);
+---
+
+<ProjectLayout
+  project={project}
+  currentDocSlug={doc.slug}
+  pageTitle={doc.entry.data.navLabel}
+  headings={headings}
+  related={related}
+>
+  <Content />
+</ProjectLayout>

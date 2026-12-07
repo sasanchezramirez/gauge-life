@@ -1,0 +1,53 @@
+---
+title: "Time Calculator"
+date: 2025-04-13
+year: "2025"
+status: "Producción · v1.0"
+area: "Relatividad · Fullstack"
+gauges: [implications, fundamentals]
+stack: ["Angular", "FastAPI", "Arquitectura Hexagonal", "Relatividad Especial"]
+summary: "Calculadora relativista de dilatación temporal que compara el tiempo propio entre dos observadores a distintas velocidades usando el factor de Lorentz."
+repos:
+  - label: "time-front"
+    url: "https://github.com/sasanchezramirez/time-front"
+  - label: "time-back"
+    url: "https://github.com/sasanchezramirez/time-back"
+relatedWritings: ["tiempo-al-tiempo"]
+hasInteractiveDemo: true
+---
+
+import TimeCalculator from '../../../components/TimeCalculator.astro';
+
+## Propósito
+
+**Time Calculator** nació para bajar a tierra —y apaciguar— una reflexión personal sobre el tiempo propio en la relatividad especial. Permite comparar dos observadores que se desplazan a velocidades distintas durante un mismo intervalo de referencia $\Delta t$ medido desde un marco inercial, mostrando el desfase real entre sus relojes, incluso cuando es de nanosegundos.
+
+## Prueba el comparador aquí mismo
+
+<TimeCalculator />
+
+## Fundamento físico
+
+Para un cuerpo que se desplaza a velocidad constante $v < c$ respecto a un marco inercial durante un tiempo coordenado $t$, el **factor de Lorentz** es:
+
+$$
+\gamma = \frac{1}{\sqrt{1 - \frac{v^2}{c^2}}}
+$$
+
+donde $c = 299\,792\,458\ \text{m/s}$ es la velocidad de la luz en el vacío. El **tiempo propio** experimentado por el cuerpo viene dado por:
+
+$$
+\Delta\tau = \frac{t}{\gamma} = t\sqrt{1 - \frac{v^2}{c^2}}
+$$
+
+Al comparar dos observadores con velocidades $v_1$ y $v_2$, la diferencia neta entre sus tiempos propios es:
+
+$$
+\Delta(\Delta\tau) = |\Delta\tau_1 - \Delta\tau_2|
+$$
+
+### Alcance actual
+
+- Contempla únicamente efectos cinemáticos de la **relatividad especial**.
+- No incluye potencial gravitatorio (relatividad general) ni aceleraciones no constantes.
+- La historia personal detrás de este proyecto está en [Tiempo al tiempo (propio)](/escritos/tiempo-al-tiempo/).

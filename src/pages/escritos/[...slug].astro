@@ -1,0 +1,21 @@
+---
+import { render } from 'astro:content';
+import WritingLayout from '../../layouts/WritingLayout.astro';
+import { getAllWritings, getRelatedForWriting } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const writings = await getAllWritings();
+  return writings.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const related = await getRelatedForWriting(entry);
+---
+
+<WritingLayout entry={entry} related={related}>
+  <Content />
+</WritingLayout>

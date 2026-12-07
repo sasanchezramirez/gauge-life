@@ -1,0 +1,45 @@
+---
+import { formatShortDate } from '../data/site';
+import type { WritingEntry } from '../lib/content';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  entries: WritingEntry[];
+}
+
+const { eyebrow, title, entries } = Astro.props;
+---
+
+<section class="section-block">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">{eyebrow}</span>
+      <h2 class="section-title">{title}</h2>
+    </div>
+  </div>
+
+  <ul class="entry-list">
+    {
+      entries.map((entry) => (
+        <li class="entry-item">
+          <a href={`/escritos/${entry.id}/`} class="entry-link">
+            <time class="entry-date" datetime={entry.data.date.toISOString()}>
+              {formatShortDate(entry.data.date)}
+            </time>
+            <div>
+              <h3 class="entry-title">{entry.data.title}</h3>
+              <p class="entry-summary">{entry.data.summary}</p>
+            </div>
+            <div class="entry-meta">
+              <span class="muted">{entry.data.area}</span>
+              <span style="color: var(--gl-accent);">
+                {entry.data.format === 'poem' ? 'Poema →' : 'Ensayo →'}
+              </span>
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
