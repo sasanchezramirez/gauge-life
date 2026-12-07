@@ -4,8 +4,8 @@ date: 2026-07-06
 format: poem
 gauges: [expressions]
 area: "Poesía"
-summary: "Sobre la dignidad inexplorada y el error de vincular el merecimiento a los andares."
-cover: ../../assets/images/posts/pretension.jpeg
+summary: "Por todo ese tiempo sufrido bajo la sombra de paredes atadas a mi existencia..."
+cover: pretension.jpeg
 coverAlt: "Casi."
 epigraph:
   lines:

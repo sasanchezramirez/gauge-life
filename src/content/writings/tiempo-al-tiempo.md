@@ -5,8 +5,6 @@ format: essay
 gauges: [implications, fundamentals]
 area: "Relatividad · Filosofía"
 summary: "Una reflexión sobre el tiempo propio que terminó convertida en una calculadora relativista basada en transformaciones de Lorentz."
-cover: ../../assets/images/posts/time-calculator.png
-coverAlt: "Interfaz original de la calculadora relativista."
 projectSlug: "time-calculator"
 epigraph:
   lines:
@@ -16,11 +14,11 @@ epigraph:
 related: [time-calculator, 25-vision, el-siempre-volver]
 ---
 
-Este «proyecto» surge de una reflexión sobre la naturaleza del tiempo. Considero que no se trata solo de una medida de *tictacs* entre eventos, sino de un concepto abstracto que permea nuestra existencia y que, por tanto, saber que lo medimos no significa saber que lo entendemos. Para mí, la vida misma es tiempo, **un caminar por la senda del tiempo**.
+Este «proyecto» surge de una reflexión sobre la naturaleza del tiempo. Considero que no se trata solo de una medida de _tictacs_ entre eventos, sino de un concepto abstracto que permea nuestra existencia y que, por tanto, saber que lo medimos no significa saber que lo entendemos. Para mí, la vida misma es tiempo, **un caminar por la senda del tiempo**.
 
-Sé que simplemente son ideas vagas las que traigo aquí, pero no son vagas por lo pequeñas, sino que lo son por mi dificultad de expresar este mar de emociones. Solo piensa en que estas ideas fueron tan intensas y tan sensatas que lo único que pudo apaciguar mi mente fue construir esta pequeña calculadora —o como yo la llamo: *este juguete de mi existencia*—.
+Sé que simplemente son ideas vagas las que traigo aquí, pero no son vagas por lo pequeñas, sino que lo son por mi dificultad de expresar este mar de emociones. Solo piensa en que estas ideas fueron tan intensas y tan sensatas que lo único que pudo apaciguar mi mente fue construir esta pequeña calculadora —o como yo la llamo: _este juguete de mi existencia_—.
 
-Esta herramienta explora las diferencias temporales inspiradas por la relatividad especial. Aunque no contempla efectos gravitacionales, permite intuir cómo el tiempo se transforma desde distintas velocidades o perspectivas; que, al darle otro matiz, es cómo el pasar del tiempo se vuelve *propio*[^1] para cada observador. Aquí se vuelve más fácil relacionar (igualar) este pasar del tiempo, como dije líneas arriba, con nuestra propia vida.
+Esta herramienta explora las diferencias temporales inspiradas por la relatividad especial. Aunque no contempla efectos gravitacionales, permite intuir cómo el tiempo se transforma desde distintas velocidades o perspectivas; que, al darle otro matiz, es cómo el pasar del tiempo se vuelve _propio_[^1] para cada observador. Aquí se vuelve más fácil relacionar (igualar) este pasar del tiempo, como dije líneas arriba, con nuestra propia vida.
 
 El objetivo es simple: dotar de un valor propio a la sutileza de nuestro tiempo. Esta calculadora permite medir diferencias de tiempo entre observadores, aunque sean infinitesimales, mostrando que el tiempo no es absoluto, sino relativo y personal.
 
@@ -48,7 +46,8 @@ Y a ti te insisto:
 > A ver si esto se muere\
 > Aunque no quiera la vida\
 > Si he de vivir sin tu amor\
-> — *Tiempo al Tiempo*, Los Kjarkas
+> — _Tiempo al Tiempo_, Los Kjarkas
 
 [^1]: Hablamos del tiempo propio, que surge de las ecuaciones cinemáticas de la relatividad especial. Puedes ver el desarrollo y probar el comparador en [Time Calculator](/implicaciones/time-calculator/).
+
 [^2]: Sé que es algo robusto para un cálculo sencillo, pero la intención es poder agregar más adelante efectos del potencial gravitatorio sin acoplar el dominio físico al framework web.

@@ -5,7 +5,15 @@ year: "2024–2025"
 status: "Investigación · POC"
 area: "Física Atmosférica · Visión"
 gauges: [implications, fundamentals]
-stack: ["Python", "Óptica Atmosférica", "Angular 16", "Chart.js", "Docker", "Terraform"]
+stack:
+  [
+    "Python",
+    "Óptica Atmosférica",
+    "Angular 16",
+    "Chart.js",
+    "Docker",
+    "Terraform",
+  ]
 summary: "Exploración de fotometría atmosférica y visión artificial para estimar material particulado PM2.5 a partir de la pérdida de visibilidad en panorámicas de Medellín."
 repos:
   - label: "2.5Vision"
@@ -19,11 +27,11 @@ relatedWritings: ["25-vision"]
 
 En el Valle de Aburrá la calidad del aire cambia visiblemente de una hora a otra. **2.5 Vision** investiga cómo usar fotografías cotidianas tomadas con sensores CMOS (como la cámara de un celular) para inferir la **profundidad óptica** de la atmósfera y distinguir pérdida de visibilidad causada por humedad frente a episodios de contaminación por **PM2.5**.
 
-![Panorámica de Medellín con alta visibilidad](../../../assets/images/docs/25-vision/medellin-high-visibility.png)
-*Alta visibilidad: contraste nítido en la cordillera y edificaciones lejanas.*
+![Panorámica de Medellín con alta visibilidad](cdn:medellin-high-visibility.png)
+_Alta visibilidad: contraste nítido en la cordillera y edificaciones lejanas._
 
-![Panorámica de Medellín con baja visibilidad](../../../assets/images/docs/25-vision/medellin-low-visibility.png)
-*Baja visibilidad: atenuación y dispersión lumínica provocadas por aerosoles suspendidos.*
+![Panorámica de Medellín con baja visibilidad](cdn:medellin-low-visibility.png)
+_Baja visibilidad: atenuación y dispersión lumínica provocadas por aerosoles suspendidos._
 
 ## Componentes del sistema
 
@@ -33,4 +41,4 @@ En el Valle de Aburrá la calidad del aire cambia visiblemente de una hora a otr
 
 ## Estado actual
 
-El marco físico-matemático está documentado y la base del repositorio e infraestructura inicial están montadas. El siguiente hito pendiente es consolidar un conjunto controlado de capturas calibradas frente a mediciones de referencia *in situ*.
+El marco físico-matemático está documentado y la base del repositorio e infraestructura inicial están montadas. El siguiente hito pendiente es consolidar un conjunto controlado de capturas calibradas frente a mediciones de referencia _in situ_.

@@ -1,7 +1,22 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection, z, type SchemaContext } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 const gaugeEnum = z.enum(['implications', 'expressions', 'fundamentals']);
+
+/**
+ * Accepts either a CDN path/URL (e.g. "pretension.jpeg", "posts/pretension.jpeg", "https://...")
+ * or a local relative asset path ("./..." or "../...") resolved by Astro's image() helper.
+ */
+const coverSchema = (image: SchemaContext['image']) =>
+  z.union([
+    z
+      .string()
+      .min(1)
+      .refine((val) => !val.startsWith('./') && !val.startsWith('../'), {
+        message: 'Local relative image path',
+      }),
+    image(),
+  ]);
 
 const writings = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/writings' }),
@@ -19,8 +34,10 @@ const writings = defineCollection({
           source: z.string(),
         })
         .optional(),
-      cover: image().optional(),
+      cover: coverSchema(image).optional(),
       coverAlt: z.string().optional(),
+      coverWidth: z.number().int().positive().optional(),
+      coverHeight: z.number().int().positive().optional(),
       projectSlug: z.string().optional(),
       related: z.array(z.string()).optional(),
       draft: z.boolean().default(false),
@@ -48,8 +65,10 @@ const projects = defineCollection({
         )
         .default([]),
       liveUrl: z.string().url().optional(),
-      cover: image().optional(),
+      cover: coverSchema(image).optional(),
       coverAlt: z.string().optional(),
+      coverWidth: z.number().int().positive().optional(),
+      coverHeight: z.number().int().positive().optional(),
       relatedWritings: z.array(z.string()).default([]),
       hasInteractiveDemo: z.boolean().default(false),
       draft: z.boolean().default(false),

@@ -4,7 +4,7 @@ date: 2025-09-10
 format: poem
 gauges: [expressions, fundamentals]
 area: "Poesía"
-summary: "Esculpir al otro hasta borrar su libertad y quedar solo de nuevo."
+summary: "Existo, coqueteo con esa certeza. También surge la tuya al ser incapaz de sostener la mía."
 epigraph:
   lines:
     - "What shall we use to fill the empty spaces"

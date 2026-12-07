@@ -34,7 +34,7 @@ export const GAUGES: Record<FilterGaugeId, GaugeMeta> = {
     href: '/',
     angle: 0,
     readout: 'θ = 0° · vista íntegra',
-    lead: 'Ninguna representación estática agota una vida. Aquí conviven los sistemas que construyo, la física que me inquieta y los textos con los que intento nombrarlo.',
+    lead: 'Ninguna representación estática agota una vida. Aquí conviven los sistemas que construyo, la ciencia que me absorbe y los textos con los que intento entenderme.',
     note: 'Mostrando todas las áreas sin reducir una a otra. Elige un marco superior para observar desde un parámetro específico.',
   },
   implications: {
@@ -45,7 +45,7 @@ export const GAUGES: Record<FilterGaugeId, GaugeMeta> = {
     href: '/implicaciones/',
     angle: 60,
     readout: 'θ = 60° · ingeniería y sistemas',
-    lead: 'Mi voluntad creadora traducida en software, hardware e intentos de aprender haciendo. Proyectos nacidos del aburrimiento, la frustración o una pregunta concreta.',
+    lead: 'Mi voluntad creadora.',
     note: 'Marco técnico: proyectos con documentación multipágina, decisiones de arquitectura reales y experimentos interactivos.',
   },
   expressions: {
@@ -56,7 +56,7 @@ export const GAUGES: Record<FilterGaugeId, GaugeMeta> = {
     href: '/expresiones/',
     angle: 135,
     readout: 'θ = 135° · literatura, música y pintura',
-    lead: 'Poemas, lecturas de canciones y primeros trazos al óleo. Un registro sin pretensiones de lo que ocurre cuando pensar no basta y toca sentir.',
+    lead: 'Poemas, lecturas de canciones y primeros trazos al óleo. Un registro sin pretensiones (o con) de lo que ocurre cuando pensar no basta y toca sentir (entonces sí: con pretensiones)',
     note: 'Marco íntimo: tipografía editorial dedicada, pensada para leerse despacio y sin ruido lateral.',
   },
   fundamentals: {

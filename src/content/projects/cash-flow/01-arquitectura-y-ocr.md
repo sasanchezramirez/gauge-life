@@ -4,7 +4,7 @@ navLabel: "Arquitectura y OCR"
 order: 1
 ---
 
-## Stack verificado
+## Stack
 
 - **Frontend (`cashflow-front`):** **Angular 18**, **NgRx** (`@ngrx/store`, `@ngrx/effects`, `@ngrx/entity`) para gestión predecible de estado, **Angular Material** para interfaz y **Chart.js / ng2-charts** para visualización de tendencias.
 - **Backend (`cashflow-back`):** **Python + FastAPI** bajo arquitectura hexagonal, **PostgreSQL** como base de datos relacional y contenedorización con **Docker**.

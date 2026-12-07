@@ -1,12 +1,15 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import GaugeDiagram from '../components/GaugeDiagram.astro';
-import EntryList from '../components/EntryList.astro';
-import ProjectGrid from '../components/ProjectGrid.astro';
-import { GAUGES } from '../data/site';
-import { getAllProjects, getAllWritings } from '../lib/content';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import GaugeDiagram from "../components/GaugeDiagram.astro";
+import EntryList from "../components/EntryList.astro";
+import ProjectGrid from "../components/ProjectGrid.astro";
+import { GAUGES } from "../data/site";
+import { getAllProjects, getAllWritings } from "../lib/content";
 
-const [writings, projects] = await Promise.all([getAllWritings(), getAllProjects()]);
+const [writings, projects] = await Promise.all([
+  getAllWritings(),
+  getAllProjects(),
+]);
 const gauge = GAUGES.all;
 const totalRecords = writings.length + projects.length;
 ---
@@ -14,15 +17,20 @@ const totalRecords = writings.length + projects.length;
 <BaseLayout activeGauge="all" activeNav="atlas">
   <section class="hero-grid">
     <div>
-      <div class="eyebrow">{gauge.symbol} · MARCO ACTUAL: {gauge.name}</div>
+      <div class="eyebrow">
+        {gauge.symbol} · MARCO GENERAL: {gauge.name}
+      </div>
       <h1 class="hero-title">
         Soy Santiago.
-        <span class="hero-subtitle">Una vida observada desde múltiples marcos de referencia.</span>
+        <span class="hero-subtitle">
+          Una vida observada desde múltiples marcos de referencia.
+        </span>
       </h1>
       <p class="hero-lead">{gauge.lead}</p>
       <div class="hero-links">
-        <a href="/manifiesto/" class="link-accent">Leer manifiesto completo →</a>
-        <a href="/implicaciones/time-calculator/" class="link-muted">Probar calculadora relativista</a>
+        <a href="/manifiesto/" class="link-accent">
+          Leer manifiesto completo →
+        </a>
       </div>
     </div>
 
@@ -33,10 +41,16 @@ const totalRecords = writings.length + projects.length;
 
   <div class="context-strip">
     <p>{gauge.note}</p>
-    <span class="font-index">{totalRecords} registros en {gauge.symbol}</span>
+    <span class="font-index">
+      {totalRecords} registros en {gauge.symbol}
+    </span>
   </div>
 
-  <EntryList eyebrow="φ₀ · ARCHIVO EDITORIAL" title="Escritos recientes" entries={writings} />
+  <EntryList
+    eyebrow="φ₀ · ARCHIVO EDITORIAL"
+    title="Escritos recientes"
+    entries={writings}
+  />
 
   <ProjectGrid projects={projects} />
 </BaseLayout>

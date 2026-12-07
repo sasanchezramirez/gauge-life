@@ -4,7 +4,7 @@ date: 2025-11-21
 format: poem
 gauges: [expressions]
 area: "Poesía"
-summary: "Retrato íntimo de La Culpa como compañía constante entre el gozo y la lucha."
+summary: "Ella tierna, ella dominante, ella constante, ella sutil."
 epigraph:
   lines:
     - "Se marcharon los que fueron la alegría y el calor de aquella casa."

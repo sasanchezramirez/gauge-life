@@ -5,7 +5,7 @@ format: essay
 gauges: [expressions, fundamentals]
 area: "Música · Filosofía"
 summary: "Una lectura de Meddle (Pink Floyd) cruzada con El Idiota de Dostoievski: la valentía de sentir sin disfraz."
-cover: ../../assets/images/posts/fearless.png
+cover: fearless.png
 coverAlt: "Meddle — Pink Floyd."
 epigraph:
   lines:
@@ -18,11 +18,11 @@ Cada vez cobra más sentido como la canción con mayor contenido emocional que p
 
 ## «You say the hill's too steep to climb. Climb it!»
 
-Al grano. No hay momento para dudar, pues tendrás que alzar la vista a un nuevo reto. Un tándem directo y simple: *«¡Escálala!»*. Una actitud decidida y desafiante ante la adversidad. Una voluntad de poder clara.
+Al grano. No hay momento para dudar, pues tendrás que alzar la vista a un nuevo reto. Un tándem directo y simple: _«¡Escálala!»_. Una actitud decidida y desafiante ante la adversidad. Una voluntad de poder clara.
 
 ## «You pick the place and I'll choose the time»
 
-Tu destino no es adónde irás; tu destino es lo que te ha llevado a este instante. Todas tus decisiones —pruebas de libertad y, por tanto, de sentido de vida— son el tejido que elabora tu destino. No necesariamente tendrás el control de todo, pues quizás otro será quien elija el lugar para que tú decidas el momento, para que luego te des cuenta de que incluso esta decisión no es completamente tuya: *«Every day is the right day»*.
+Tu destino no es adónde irás; tu destino es lo que te ha llevado a este instante. Todas tus decisiones —pruebas de libertad y, por tanto, de sentido de vida— son el tejido que elabora tu destino. No necesariamente tendrás el control de todo, pues quizás otro será quien elija el lugar para que tú decidas el momento, para que luego te des cuenta de que incluso esta decisión no es completamente tuya: _«Every day is the right day»_.
 
 ## «And I'll climb the hill in my own way»
 
@@ -30,7 +30,7 @@ Autenticidad. El primer guiño a aquel héroe al que llaman «Idiota».
 
 ## «Fearlessly the idiot faced the crowd, smiling»
 
-El corazón de esta canción. Reúne todo lo necesario para establecer un manifiesto. Es inevitable verlo como una alegoría al Príncipe Myshkin, quien, dotando de claro protagonismo e importancia a sus sensatas emociones, entendió que es un animal que siente y convive con otros ejemplares de iguales características. No se trata de un idiota, pues *El Idiota* es, en realidad, el héroe de la naturaleza humana. La valentía de entender que el sentir te hace estar vivo.
+El corazón de esta canción. Reúne todo lo necesario para establecer un manifiesto. Es inevitable verlo como una alegoría al Príncipe Myshkin, quien, dotando de claro protagonismo e importancia a sus sensatas emociones, entendió que es un animal que siente y convive con otros ejemplares de iguales características. No se trata de un idiota, pues _El Idiota_ es, en realidad, el héroe de la naturaleza humana. La valentía de entender que el sentir te hace estar vivo.
 
 ## «Walk on with hope in your heart and you'll never walk alone»
 

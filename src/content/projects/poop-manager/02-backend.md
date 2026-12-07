@@ -26,9 +26,6 @@ app/
 └── main.py
 ```
 
-![Esquema de capas de arquitectura hexagonal](../../../assets/images/docs/hexagonal-architecture.jpeg)
-*Separación de capas entre dominio, aplicación e infraestructura.*
-
 ## Seguridad y documentación OpenAPI
 
 - Registro (`/auth/register`) e inicio de sesión (`/auth/login`) emitiendo tokens `Bearer` (JWT HS256).

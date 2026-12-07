@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from './BaseLayout.astro';
 import { formatLongDate, GAUGES } from '../data/site';
+import { resolveCdnUrl } from '../lib/cdn';
 import type { WritingEntry, RelatedLink } from '../lib/content';
 
 interface Props {
@@ -72,13 +73,25 @@ const isPoem = entry.data.format === 'poem';
     {
       entry.data.cover && (
         <figure style="margin: 0 0 2rem;">
-          <Image
-            src={entry.data.cover}
-            alt={entry.data.coverAlt ?? entry.data.title}
-            widths={[480, 820]}
-            sizes="(max-width: 768px) 100vw, 720px"
-            style="width: 100%; height: auto; border: 1px solid var(--gl-hairline);"
-          />
+          {typeof entry.data.cover === 'string' ? (
+            <img
+              src={resolveCdnUrl(entry.data.cover)}
+              alt={entry.data.coverAlt ?? entry.data.title}
+              width={entry.data.coverWidth}
+              height={entry.data.coverHeight}
+              loading="lazy"
+              decoding="async"
+              style="width: 100%; height: auto; display: block; border: 1px solid var(--gl-hairline);"
+            />
+          ) : (
+            <Image
+              src={entry.data.cover}
+              alt={entry.data.coverAlt ?? entry.data.title}
+              widths={[480, 820]}
+              sizes="(max-width: 768px) 100vw, 720px"
+              style="width: 100%; height: auto; border: 1px solid var(--gl-hairline);"
+            />
+          )}
           {entry.data.coverAlt && (
             <figcaption class="font-index muted" style="font-size: 0.75rem; margin-top: 0.5rem;">
               {entry.data.coverAlt}

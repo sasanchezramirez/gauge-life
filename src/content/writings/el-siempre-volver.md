@@ -4,8 +4,8 @@ date: 2025-07-31
 format: poem
 gauges: [expressions]
 area: "Poesía"
-summary: "Montañas, familia y la libertad entendida no como «libre de», sino «libre para»."
-cover: ../../assets/images/posts/cerro.jpg
+summary: "Porque crear es tu verdadera voluntad, porque crear es tu verdadera libertad."
+cover: cerro.jpg
 coverAlt: "El morro."
 epigraph:
   lines:
@@ -17,7 +17,7 @@ related: [el-zaratustra, tiempo-al-tiempo, ella]
 
 Y entonces naces en aquella ladera cuyo nombre ni siquiera es de estas tierras;\
 la misma que está custodiada por aquellas montañas que siempre recordarás,\
-porque aquel *volver* que este sitio reza no es por su gente sino por su heredad.
+porque aquel _volver_ que este sitio reza no es por su gente sino por su heredad.
 
 Estás en el seno de una familia cuya madre es en sí misma una manifestación de su nombre:\
 de ella emana tal luz capaz de iluminar un universo entero,\
@@ -33,6 +33,6 @@ porque cada partida suya será una razón más para volverlo a ver.
 
 Y de repente estás tú, nuevamente solo,\
 en aquel amanecer en donde te despojas de tu estigma,\
-y te muestras al mundo finalmente libre, y no *libre de* sino *libre para*,\
+y te muestras al mundo finalmente libre, y no _libre de_ sino _libre para_,\
 porque crear es tu verdadera voluntad,\
 porque crear es tu verdadera libertad.

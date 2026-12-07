@@ -77,6 +77,6 @@ $$
 I_{\text{canal}} = \frac{I_{0,\text{canal}}}{z_0^2} \, \exp\!\big[-\tau(\lambda)\,m_{\theta_0}\big]
 $$
 
-Comparar la atenuación relativa entre canales R, G y B —tras calibración radiométrica y corrección geométrica/solar— permite construir índices de turbidez atmosférica correlacionables con mediciones *in situ* de $\text{PM}_{2.5}$ y $\text{PM}_{10}$.
+Comparar la atenuación relativa entre canales R, G y B —tras calibración radiométrica y corrección geométrica/solar— permite construir índices de turbidez atmosférica correlacionables con mediciones _in situ_ de $\text{PM}_{2.5}$ y $\text{PM}_{10}$.
 
-[^1]: En este documento se usa el término *aerosol* para referirse de forma general a las partículas sólidas o líquidas suspendidas en la atmósfera.
+[^1]: En este documento se usa el término _aerosol_ para referirse de forma general a las partículas sólidas o líquidas suspendidas en la atmósfera.

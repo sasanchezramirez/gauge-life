@@ -37,6 +37,8 @@ jobs:
 
       - name: Type-check and build site
         run: npm run build
+        env:
+          URL_CDN: ${{ vars.URL_CDN }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

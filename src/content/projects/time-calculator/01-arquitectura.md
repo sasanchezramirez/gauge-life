@@ -8,17 +8,6 @@ order: 1
 
 Aunque el cálculo cinemático podría resolverse en unas pocas líneas en el navegador, el proyecto se separó en un cliente **Angular** y una API en **FastAPI** bajo arquitectura hexagonal para poder extender el dominio físico (por ejemplo, dilatación gravitatoria) sin acoplarlo a la capa HTTP ni a la interfaz.
 
-```mermaid
-flowchart LR
-    U[Usuario] --> F[Angular Front]
-    F -->|POST /time/time-comparison| A[FastAPI Entry Point]
-    A --> UC[Caso de Uso]
-    UC --> D[RelativisticTimeCalculator]
-    D --> UC
-    UC --> A
-    A -->|DTO Respuesta| F
-```
-
 ## Capas del backend
 
 1. **Entry Point (Adaptador HTTP):** recibe velocidades y tiempo de referencia en JSON, valida que $0 \le v < c$ y construye el DTO de entrada.
