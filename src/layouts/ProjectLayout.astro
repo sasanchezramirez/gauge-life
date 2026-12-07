@@ -1,0 +1,169 @@
+---
+import type { MarkdownHeading } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import type { ResolvedProject, RelatedLink } from '../lib/content';
+
+interface Props {
+  project: ResolvedProject;
+  currentDocSlug: string | null; // null when on project index
+  pageTitle: string;
+  headings: MarkdownHeading[];
+  related: RelatedLink[];
+}
+
+const { project, currentDocSlug, pageTitle, headings, related } = Astro.props;
+const { slug, entry, docs } = project;
+
+const navItems = [
+  { slug: null as string | null, label: 'Visión general', href: `/implicaciones/${slug}/` },
+  ...docs.map((d) => ({
+    slug: d.slug as string | null,
+    label: d.entry.data.navLabel,
+    href: `/implicaciones/${slug}/${d.slug}/`,
+  })),
+];
+
+const currentIdx = navItems.findIndex((item) => item.slug === currentDocSlug);
+const prevItem = currentIdx > 0 ? navItems[currentIdx - 1] : null;
+const nextItem = currentIdx >= 0 && currentIdx < navItems.length - 1 ? navItems[currentIdx + 1] : null;
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+<BaseLayout
+  title={currentDocSlug ? `${pageTitle} · ${entry.data.title}` : entry.data.title}
+  description={entry.data.summary}
+  activeGauge="implications"
+  activeNav="implications"
+>
+  <div class="breadcrumb-bar">
+    <div class="breadcrumb-trail">
+      <a href="/">Índice</a>
+      <span>/</span>
+      <a href="/implicaciones/">Implicaciones</a>
+      <span>/</span>
+      {
+        currentDocSlug ? (
+          <>
+            <a href={`/implicaciones/${slug}/`}>{entry.data.title}</a>
+            <span>/</span>
+            <span style="color: var(--gl-ink);">{pageTitle}</span>
+          </>
+        ) : (
+          <span style="color: var(--gl-ink);">{entry.data.title}</span>
+        )
+      }
+    </div>
+    <span style="color: var(--gl-accent);">
+      {entry.data.status} · {entry.data.year}
+    </span>
+  </div>
+
+  <header style="padding-bottom: 1.75rem; border-bottom: 1px solid var(--gl-border);">
+    <h1
+      class="font-editorial"
+      style="margin: 0; font-size: clamp(1.9rem, 3.8vw, 2.5rem); line-height: 1.16; letter-spacing: -0.02em; font-weight: 600;"
+    >
+      {entry.data.title}
+    </h1>
+    <p class="muted" style="margin: 0.75rem 0 1.1rem; max-width: 60ch; font-size: 0.96rem;">
+      {entry.data.summary}
+    </p>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+      <div class="stack-list">
+        {entry.data.stack.map((tech) => <span class="stack-tag">{tech}</span>)}
+      </div>
+      {
+        entry.data.repos.length > 0 && (
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem; font-family: var(--font-mono); font-size: 0.78rem;">
+            {entry.data.repos.map((repo) => (
+              <a
+                href={repo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-accent"
+                style="text-decoration: none;"
+              >
+                {repo.label} ↗
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Navegación del proyecto">
+      <div class="docs-sidebar-sticky">
+        <div class="eyebrow" style="color: var(--gl-muted);">Documentación</div>
+        <ul class="docs-nav-list">
+          {
+            navItems.map((item, idx) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="docs-nav-link"
+                  aria-current={item.slug === currentDocSlug ? 'page' : undefined}
+                >
+                  <span class="font-index" style="font-size: 0.72rem; opacity: 0.6; margin-right: 0.4rem;">
+                    0{idx + 1}
+                  </span>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+
+        {
+          tocHeadings.length > 0 && (
+            <div class="toc-box">
+              <div class="eyebrow" style="color: var(--gl-muted);">En esta página</div>
+              <ul class="toc-list">
+                {tocHeadings.map((h) => (
+                  <li class={`depth-${h.depth}`}>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </div>
+    </aside>
+
+    <div style="min-width: 0;">
+      <div class="prose">
+        <slot />
+      </div>
+
+      {
+        (prevItem || nextItem) && (
+          <nav class="doc-pager" aria-label="Paginación de documentación">
+            <div>
+              {prevItem && <a href={prevItem.href}>← {prevItem.label}</a>}
+            </div>
+            <div>
+              {nextItem && <a href={nextItem.href}>{nextItem.label} →</a>}
+            </div>
+          </nav>
+        )
+      }
+
+      {
+        related.length > 0 && (
+          <aside class="related-strip" aria-label="Otros marcos relacionados">
+            <span class="font-index muted" style="font-size: 0.75rem;">
+              Otros marcos relacionados
+            </span>
+            <div class="related-links">
+              {related.map((item) => (
+                <a href={item.href}>{item.title} →</a>
+              ))}
+            </div>
+          </aside>
+        )
+      }
+    </div>
+  </div>
+</BaseLayout>

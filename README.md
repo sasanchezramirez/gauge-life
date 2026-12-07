@@ -1,45 +1,68 @@
-bundle exec jekyll serve
+# Gauge Life
 
-# Chirpy Starter
+Sitio personal, archivo literario y documentación técnica de **Santiago Sánchez Ramírez** ([gaugelife.me](https://gaugelife.me)), construido con **Astro 5**, **Content Collections** tipadas, **MDX**, **KaTeX** y **Mermaid**.
 
-[![Gem Version](https://img.shields.io/gem/v/jekyll-theme-chirpy)][gem]&nbsp;
-[![GitHub license](https://img.shields.io/github/license/cotes2020/chirpy-starter.svg?color=blue)][mit]
+El sitio está organizado alrededor del concepto **Gauge** (múltiples marcos de referencia sobre una misma identidad):
 
-When installing the [**Chirpy**][chirpy] theme through [RubyGems.org][gem], Jekyll can only read files in the folders
-`_data`, `_layouts`, `_includes`, `_sass` and `assets`, as well as a small part of options of the `_config.yml` file
-from the theme's gem. If you have ever installed this theme gem, you can use the command
-`bundle info --path jekyll-theme-chirpy` to locate these files.
+- **φ₀ Invariante** (`/`) — Vista íntegra de escritos y proyectos.
+- **φ₁ Implicaciones** (`/implicaciones/`) — Proyectos técnicos con documentación multipágina.
+- **φ₂ Expresiones** (`/expresiones/`) — Poesía, música y pintura.
+- **φ₃ Fundamentos** (`/fundamentos/`) — Física, filosofía y puentes conceptuales.
 
-The Jekyll team claims that this is to leave the ball in the user’s court, but this also results in users not being
-able to enjoy the out-of-the-box experience when using feature-rich themes.
+---
 
-To fully use all the features of **Chirpy**, you need to copy the other critical files from the theme's gem to your
-Jekyll site. The following is a list of targets:
+## Desarrollo local
 
-```shell
-.
-├── _config.yml
-├── _plugins
-├── _tabs
-└── index.html
+Requiere Node.js 22+.
+
+```bash
+npm install
+npm run dev      # servidor local en http://localhost:4321
+npm run build    # validación de tipos/esquemas (astro check) + build estático en dist/
+npm run preview  # previsualizar dist/
 ```
 
-To save you time, and also in case you lose some files while copying, we extract those files/configurations of the
-latest version of the **Chirpy** theme and the [CD][CD] workflow to here, so that you can start writing in minutes.
+---
 
-## Usage
+## Cómo publicar contenido nuevo
 
-Check out the [theme's docs](https://github.com/cotes2020/jekyll-theme-chirpy/wiki).
+Todo el sitio se deriva automáticamente desde archivos Markdown/MDX validados con Zod (`src/content.config.ts`). **No necesitas editar páginas de índice, tarjetas ni menús.**
 
-## Contributing
+### 1. Agregar un poema o ensayo
+Crea un archivo en `src/content/writings/mi-texto.md`:
 
-This repository is automatically updated with new releases from the theme repository. If you encounter any issues or want to contribute to its improvement, please visit the [theme repository][chirpy] to provide feedback.
+```markdown
+---
+title: "Título del texto"
+date: 2026-12-07
+format: poem                         # poem | essay
+gauges: [expressions]                # implications | expressions | fundamentals
+area: "Poesía"
+summary: "Resumen corto para el índice."
+epigraph:
+  lines:
+    - "Cita opcional"
+  source: "Autor"
+related: [ella, pretension]          # opcional; si se omite se calcula automáticamente
+---
 
-## License
+Contenido en Markdown limpio.
+```
 
-This work is published under [MIT][mit] License.
+### 2. Agregar un proyecto técnico con documentación multipágina
+Crea una carpeta en `src/content/projects/mi-proyecto/`:
 
-[gem]: https://rubygems.org/gems/jekyll-theme-chirpy
-[chirpy]: https://github.com/cotes2020/jekyll-theme-chirpy/
-[CD]: https://en.wikipedia.org/wiki/Continuous_deployment
-[mit]: https://github.com/cotes2020/chirpy-starter/blob/master/LICENSE
+```text
+src/content/projects/mi-proyecto/
+├── index.md             # ficha del proyecto (aparece automáticamente en la grilla)
+├── 01-arquitectura.md   # genera automáticamente el menú lateral y la paginación
+└── 02-hardware.md
+```
+
+---
+
+## Despliegue
+
+Cada push a `main` ejecuta [`.github/workflows/pages-deploy.yml`](.github/workflows/pages-deploy.yml), que valida TypeScript/Content Collections (`astro check`), compila el sitio estático y despliega a **GitHub Pages** (`gaugelife.me`).
+
+> En GitHub (*Settings → Pages*), asegúrate de que la fuente de despliegue esté configurada en **GitHub Actions**.

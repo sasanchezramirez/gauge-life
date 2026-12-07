@@ -1,0 +1,229 @@
+---
+---
+
+<section class="calc-box" aria-label="Calculadora interactiva de tiempo propio">
+  <div class="calc-head">
+    <div>
+      <span class="eyebrow">Experimento vivo · Relatividad Especial</span>
+      <h3 class="calc-title font-editorial">Comparador de tiempo propio (Δτ)</h3>
+    </div>
+    <div class="calc-presets font-index">
+      <button type="button" class="calc-preset" data-preset="everyday">Avión vs. EEI</button>
+      <button type="button" class="calc-preset" data-preset="human">Caminata vs. Auto</button>
+      <button type="button" class="calc-preset" data-preset="cosmic">Tierra vs. 0.1c</button>
+    </div>
+  </div>
+
+  <div class="calc-inputs">
+    <label class="calc-field">
+      <span>Observador A (km/h)</span>
+      <input id="gl-calc-v1" type="number" min="0" max="1079000000" step="any" value="900" />
+    </label>
+    <label class="calc-field">
+      <span>Observador B (km/h)</span>
+      <input id="gl-calc-v2" type="number" min="0" max="1079000000" step="any" value="27600" />
+    </label>
+    <label class="calc-field">
+      <span>Tiempo de referencia (días)</span>
+      <input id="gl-calc-days" type="number" min="1" max="36500" step="1" value="365" />
+    </label>
+  </div>
+
+  <div class="calc-output">
+    <div>
+      <span class="calc-out-label">Desfase neto entre ambos tiempos propios</span>
+      <div id="gl-calc-diff" class="calc-result font-index">—</div>
+    </div>
+    <div class="calc-details font-index">
+      <div id="gl-calc-b1"></div>
+      <div id="gl-calc-b2"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .calc-box {
+    margin: 2rem 0;
+    padding: 1.35rem;
+    border: 1px solid var(--gl-border);
+    background-color: var(--gl-surface);
+  }
+
+  .calc-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--gl-hairline);
+  }
+
+  .calc-title {
+    margin: 0.25rem 0 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--gl-ink);
+  }
+
+  .calc-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+  }
+
+  .calc-preset {
+    padding: 0.25rem 0.55rem;
+    border: 1px solid var(--gl-border);
+    color: var(--gl-muted);
+    transition: border-color 150ms ease, color 150ms ease;
+  }
+
+  .calc-preset:hover {
+    border-color: var(--gl-accent);
+    color: var(--gl-ink);
+  }
+
+  .calc-inputs {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  @media (min-width: 640px) {
+    .calc-inputs {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .calc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    color: var(--gl-muted);
+  }
+
+  .calc-field input {
+    width: 100%;
+    padding: 0.5rem 0.65rem;
+    background-color: var(--gl-bg);
+    border: 1px solid var(--gl-border);
+    color: var(--gl-ink);
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+  }
+
+  .calc-field input:focus {
+    outline: none;
+    border-color: var(--gl-accent);
+  }
+
+  .calc-output {
+    margin-top: 1.15rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--gl-hairline);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    align-items: center;
+  }
+
+  @media (min-width: 640px) {
+    .calc-output {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .calc-out-label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--gl-muted);
+  }
+
+  .calc-result {
+    margin-top: 0.25rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--gl-accent);
+  }
+
+  .calc-details {
+    font-size: 0.75rem;
+    color: var(--gl-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+</style>
+
+<script>
+  const C = 299792458; // m/s
+
+  function formatDuration(seconds: number): string {
+    if (seconds < 1e-9) return `${(seconds * 1e12).toFixed(2)} ps (picosegundos)`;
+    if (seconds < 1e-6) return `${(seconds * 1e9).toFixed(2)} ns (nanosegundos)`;
+    if (seconds < 1e-3) return `${(seconds * 1e6).toFixed(2)} µs (microsegundos)`;
+    if (seconds < 1) return `${(seconds * 1e3).toFixed(3)} ms (milisegundos)`;
+    if (seconds < 60) return `${seconds.toFixed(4)} s`;
+    if (seconds < 3600) return `${(seconds / 60).toFixed(2)} min`;
+    if (seconds < 86400) return `${(seconds / 3600).toFixed(2)} horas`;
+    return `${(seconds / 86400).toFixed(2)} días`;
+  }
+
+  function initCalculator() {
+    const v1El = document.getElementById('gl-calc-v1') as HTMLInputElement | null;
+    const v2El = document.getElementById('gl-calc-v2') as HTMLInputElement | null;
+    const daysEl = document.getElementById('gl-calc-days') as HTMLInputElement | null;
+    const diffEl = document.getElementById('gl-calc-diff');
+    const b1El = document.getElementById('gl-calc-b1');
+    const b2El = document.getElementById('gl-calc-b2');
+
+    if (!v1El || !v2El || !daysEl || !diffEl || !b1El || !b2El) return;
+
+    const update = () => {
+      const v1 = Math.min(Math.max(0, Number(v1El.value) || 0) * (1000 / 3600), C * 0.999999);
+      const v2 = Math.min(Math.max(0, Number(v2El.value) || 0) * (1000 / 3600), C * 0.999999);
+      const dt = Math.max(1, Number(daysEl.value) || 1) * 86400;
+
+      // High-precision expansion avoiding catastrophic cancellation at small v/c
+      const x1 = (v1 / C) ** 2;
+      const x2 = (v2 / C) ** 2;
+      const loss1 = dt * (x1 / (1 + Math.sqrt(1 - x1)));
+      const loss2 = dt * (x2 / (1 + Math.sqrt(1 - x2)));
+      const diff = Math.abs(loss2 - loss1);
+
+      diffEl.textContent = formatDuration(diff);
+      b1El.textContent = `v₁/c = ${(v1 / C).toExponential(2)} · Δt − Δτ₁ = ${formatDuration(loss1)}`;
+      b2El.textContent = `v₂/c = ${(v2 / C).toExponential(2)} · Δt − Δτ₂ = ${formatDuration(loss2)}`;
+    };
+
+    [v1El, v2El, daysEl].forEach((input) => input.addEventListener('input', update));
+
+    document.querySelectorAll<HTMLButtonElement>('.calc-preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = btn.dataset.preset;
+        if (p === 'everyday') {
+          v1El.value = '900';
+          v2El.value = '27600';
+          daysEl.value = '365';
+        } else if (p === 'human') {
+          v1El.value = '5';
+          v2El.value = '100';
+          daysEl.value = '365';
+        } else if (p === 'cosmic') {
+          v1El.value = '0';
+          v2El.value = '107925285';
+          daysEl.value = '365';
+        }
+        update();
+      });
+    });
+
+    update();
+  }
+
+  initCalculator();
+</script>

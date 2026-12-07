@@ -1,0 +1,261 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import '../styles/prose.css';
+import 'katex/dist/katex.min.css';
+import { SITE, GAUGE_LIST, GAUGES, type FilterGaugeId } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  activeGauge?: FilterGaugeId;
+  activeNav?: 'atlas' | 'implications' | 'expressions' | 'manifesto';
+  canonicalPath?: string;
+}
+
+const {
+  title,
+  description = SITE.description,
+  activeGauge = 'all',
+  activeNav,
+  canonicalPath = Astro.url.pathname,
+} = Astro.props;
+
+const fullTitle = title ? `${title} — ${SITE.title}` : `${SITE.title} — ${SITE.author}`;
+const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
+const currentGaugeMeta = GAUGES[activeGauge];
+---
+
+<!doctype html>
+<html lang="es" data-palette="paper">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.author} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
+
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content="es_CO" />
+
+    <script is:inline>
+      (function () {
+        try {
+          const saved = localStorage.getItem('gl-palette');
+          if (saved === 'paper' || saved === 'graphite') {
+            document.documentElement.setAttribute('data-palette', saved);
+          } else {
+            document.documentElement.setAttribute('data-palette', 'paper');
+          }
+        } catch {
+          document.documentElement.setAttribute('data-palette', 'paper');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="surface-grain" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container">
+        <div class="header-top">
+          <a href="/" class="brand-link">
+            <span class="brand-title">{SITE.title}</span>
+            <span class="brand-sub">{SITE.author}</span>
+          </a>
+
+          <div class="header-actions">
+            <nav class="primary-nav" aria-label="Navegación principal">
+              <a href="/" aria-current={activeNav === 'atlas' ? 'page' : undefined}>Índice</a>
+              <a
+                href="/implicaciones/"
+                class="nav-desktop-only"
+                aria-current={activeNav === 'implications' ? 'page' : undefined}
+              >
+                Implicaciones
+              </a>
+              <a
+                href="/expresiones/"
+                class="nav-desktop-only"
+                aria-current={activeNav === 'expressions' ? 'page' : undefined}
+              >
+                Expresiones
+              </a>
+              <a
+                href="/manifiesto/"
+                aria-current={activeNav === 'manifesto' ? 'page' : undefined}
+              >
+                Manifiesto
+              </a>
+            </nav>
+
+            <div class="palette-pill" role="group" aria-label="Modo visual">
+              <button type="button" class="palette-btn" data-set-palette="paper" aria-pressed="true">
+                Papel
+              </button>
+              <button
+                type="button"
+                class="palette-btn"
+                data-set-palette="graphite"
+                aria-pressed="false"
+              >
+                Grafito
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="gauge-bar-wrap">
+          <nav class="gauge-tabs" aria-label="Marcos de referencia (Gauge)">
+            <span class="gauge-label-prefix">MARCO:</span>
+            {
+              GAUGE_LIST.map((g) => (
+                <a
+                  href={g.href}
+                  class="gauge-tab"
+                  data-gauge-link={g.id}
+                  aria-current={activeGauge === g.id ? 'page' : undefined}
+                >
+                  <span class="gauge-sym font-index">{g.symbol}</span>
+                  <span>{g.name}</span>
+                </a>
+              ))
+            }
+          </nav>
+
+          <span id="frame-readout" class="frame-readout">
+            {currentGaugeMeta.readout}
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="footer-brand">{SITE.title} — gaugelife.me</p>
+          <p style="margin: 0;">
+            {SITE.location} · Escrito y construido por {SITE.author}.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="/manifiesto/">Manifiesto</a>
+          <a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href={`mailto:${SITE.email}`}>Correo</a>
+          <a href="/rss.xml">RSS</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function syncPaletteButtons(palette: string) {
+        document.querySelectorAll<HTMLButtonElement>('[data-set-palette]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.setPalette === palette));
+        });
+      }
+
+      const initialPalette =
+        document.documentElement.getAttribute('data-palette') === 'graphite'
+          ? 'graphite'
+          : 'paper';
+      syncPaletteButtons(initialPalette);
+
+      document.querySelectorAll<HTMLButtonElement>('[data-set-palette]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.setPalette === 'graphite' ? 'graphite' : 'paper';
+          document.documentElement.setAttribute('data-palette', next);
+          try {
+            localStorage.setItem('gl-palette', next);
+          } catch {}
+          syncPaletteButtons(next);
+          window.dispatchEvent(new CustomEvent('gl:palette-change', { detail: { palette: next } }));
+        });
+      });
+
+      // Lazy-load Mermaid ONLY on pages that include ```mermaid code blocks
+      async function renderMermaidBlocks() {
+        const blocks = document.querySelectorAll<HTMLPreElement>('pre[data-language="mermaid"]');
+        const existingContainers = document.querySelectorAll<HTMLDivElement>('.mermaid-diagram');
+        if (blocks.length === 0 && existingContainers.length === 0) return;
+
+        // Convert code blocks to reusable containers preserving original source
+        blocks.forEach((pre) => {
+          const code = pre.textContent ?? '';
+          const container = document.createElement('div');
+          container.className = 'mermaid-diagram';
+          container.dataset.mermaidSrc = code;
+          pre.replaceWith(container);
+        });
+
+        const targets = document.querySelectorAll<HTMLDivElement>('.mermaid-diagram');
+        if (targets.length === 0) return;
+
+        const { default: mermaid } = await import('mermaid');
+        const isDark = document.documentElement.getAttribute('data-palette') === 'graphite';
+
+        mermaid.initialize({
+          startOnLoad: false,
+          securityLevel: 'loose',
+          theme: 'base',
+          themeVariables: isDark
+            ? {
+                background: '#1F1D1A',
+                primaryColor: '#161513',
+                primaryTextColor: '#EAE4D9',
+                primaryBorderColor: '#C99E67',
+                lineColor: '#9A9285',
+                secondaryColor: '#25231F',
+                tertiaryColor: '#1F1D1A',
+                fontFamily: 'ui-monospace, Menlo, monospace',
+                fontSize: '13px',
+              }
+            : {
+                background: '#EFECE3',
+                primaryColor: '#F6F3EC',
+                primaryTextColor: '#1B1A18',
+                primaryBorderColor: '#8C4F2B',
+                lineColor: '#625D55',
+                secondaryColor: '#E6E1D5',
+                tertiaryColor: '#EFECE3',
+                fontFamily: 'ui-monospace, Menlo, monospace',
+                fontSize: '13px',
+              },
+        });
+
+        let i = 0;
+        for (const el of targets) {
+          const src = el.dataset.mermaidSrc ?? '';
+          try {
+            const { svg } = await mermaid.render(`gl-mermaid-${Date.now()}-${i++}`, src);
+            el.innerHTML = svg;
+          } catch {
+            el.textContent = src;
+          }
+        }
+      }
+
+      renderMermaidBlocks();
+      window.addEventListener('gl:palette-change', () => {
+        renderMermaidBlocks();
+      });
+    </script>
+  </body>
+</html>

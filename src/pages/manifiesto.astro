@@ -1,0 +1,154 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import avatarImg from '../assets/images/avatar.jpg';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Manifiesto"
+  description="El concepto GaugeLife: múltiples marcos de referencia sobre una misma identidad."
+  activeGauge="all"
+  activeNav="manifesto"
+>
+  <article style="max-width: 48rem; margin-inline: auto;">
+    <div class="breadcrumb-bar">
+      <a href="/" style="text-decoration: none;">← Volver al índice</a>
+      <span class="eyebrow">MANIFIESTO · ACERCA DE GAUGE LIFE</span>
+    </div>
+
+    <header class="manifesto-head">
+      <div>
+        <h1
+          class="font-editorial"
+          style="margin: 0; font-size: clamp(2.1rem, 4.5vw, 2.9rem); line-height: 1.12; letter-spacing: -0.02em; font-weight: 600;"
+        >
+          Soy Santiago.
+        </h1>
+        <p class="font-index muted" style="font-size: 0.78rem; margin: 0.65rem 0 0;">
+          {SITE.author} · {SITE.location}
+        </p>
+      </div>
+      <Image
+        src={avatarImg}
+        alt="Santiago Sánchez Ramírez"
+        width={120}
+        height={120}
+        class="manifesto-avatar"
+      />
+    </header>
+
+    <div class="manifesto-body font-editorial">
+      <p>
+        Comprendo lo difícil que resulta representar a un ser humano en su totalidad: alguien que
+        piensa, siente, decide y, en última instancia, concluye. Para hacerlo, solemos delimitar
+        «áreas» o facetas que nos permitan trazar un boceto más preciso. Aun así, ninguna
+        representación estática logra captar por completo la complejidad que encierra una vida.
+      </p>
+      <p>
+        Por eso he elegido el concepto <strong>«GaugeLife»</strong> para referirme a mi identidad.
+        Este término, inspirado en la noción de <em>gauge</em> de la física y las matemáticas, me
+        sirve para plantear mi existencia como un conjunto de múltiples marcos de referencia, cada
+        uno de ellos representando distintas formas de vivir, sentir y significar mi experiencia.
+        Así, mi identidad no se ve reducida a una sola perspectiva, sino que se desdobla en una
+        variedad de visiones, tantas como observadores y contextos puedan existir.
+      </p>
+      <p>
+        En este espacio, cada definición que establezca sobre mí —cada «área»— funcionará como un
+        punto de partida para que el otro me entienda según sus propios parámetros, su propio
+        <em>gauge</em>. De este modo, mi vida, entendida como «GaugeLife», podrá ser dibujada desde
+        innumerables ángulos, desplegándose ante la mirada de cada observador que la contemple.
+      </p>
+    </div>
+
+    <section class="manifesto-grid">
+      <div>
+        <div class="eyebrow" style="margin-bottom: 0.6rem;">En la práctica</div>
+        <p class="muted" style="margin: 0; font-size: 0.92rem; line-height: 1.7;">
+          Soy ingeniero y desarrollador de software radicado en Medellín. Construyo sistemas backend
+          y fullstack (Python/FastAPI, Java/Spring Boot, Angular, PostgreSQL) y experimento con
+          hardware embebido, física aplicada, música y escritura.
+        </p>
+      </div>
+
+      <div>
+        <div class="eyebrow" style="margin-bottom: 0.6rem;">Cómo recorrer este espacio</div>
+        <ul class="manifesto-routes">
+          <li>
+            <a href="/implicaciones/" class="link-accent">φ₁ Implicaciones</a> — Proyectos técnicos,
+            arquitectura y código.
+          </li>
+          <li>
+            <a href="/expresiones/" class="link-accent">φ₂ Expresiones</a> — Poesía, música y
+            pintura.
+          </li>
+          <li>
+            <a href="/fundamentos/" class="link-accent">φ₃ Fundamentos</a> — Física y filosofía
+            detrás de las ideas.
+          </li>
+        </ul>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .manifesto-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--gl-border);
+  }
+
+  .manifesto-avatar {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--gl-border);
+    flex-shrink: 0;
+  }
+
+  .manifesto-body {
+    max-width: 60ch;
+    font-size: clamp(1.08rem, 1.9vw, 1.2rem);
+    line-height: 1.88;
+    color: var(--gl-ink);
+    padding-block: 2.25rem;
+  }
+
+  .manifesto-body p {
+    margin: 0 0 1.45rem;
+  }
+
+  .manifesto-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .manifesto-grid {
+    padding-top: 2rem;
+    border-top: 1px solid var(--gl-border);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  @media (min-width: 640px) {
+    .manifesto-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .manifesto-routes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.9rem;
+    color: var(--gl-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+</style>
