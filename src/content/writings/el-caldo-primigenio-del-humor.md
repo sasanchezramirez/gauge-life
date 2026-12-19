@@ -5,6 +5,7 @@ format: essay
 gauges: [expressions]
 area: "Poesía"
 summary: ""
+cover: humor.png
 epigraph:
   lines:
     - "Reirse de uno mismo es romper el hechizo"
